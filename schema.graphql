@@ -1,0 +1,25 @@
+# Sample GraphQL Schema
+# Replace this with your actual GraphQL schema
+
+type Query {
+  # Example queries - replace with your actual schema
+  users: [User!]!
+  user(id: ID!): User
+  posts: [Post!]!
+  post(id: ID!): Post
+}
+
+type User {
+  id: ID!
+  name: String!
+  email: String!
+  posts: [Post!]!
+}
+
+type Post {
+  id: ID!
+  title: String!
+  content: String!
+  author: User!
+  createdAt: String!
+}

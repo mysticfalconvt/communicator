@@ -1,0 +1,23 @@
+# Bun
+node_modules/
+*.log
+dist/
+.bun/
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Optional: GraphQL schema (include if you want to version control it)
+# schema.graphql
