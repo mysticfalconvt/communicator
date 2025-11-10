@@ -113,6 +113,11 @@ export class GraphQLClient {
    */
   async query<T = any>(request: GraphQLRequest): Promise<GraphQLResponse<T>> {
     try {
+      console.log('Sending GraphQL query:', request.query.substring(0, 200));
+      if (request.variables) {
+        console.log('Variables:', JSON.stringify(request.variables));
+      }
+
       const headers: Record<string, string> = {
         'Content-Type': 'application/json',
       };
@@ -129,10 +134,19 @@ export class GraphQLClient {
       });
 
       if (!response.ok) {
-        throw new Error(`GraphQL request failed: ${response.statusText}`);
+        const errorText = await response.text();
+        console.error('GraphQL error response:', errorText);
+        throw new Error(`GraphQL request failed: ${response.statusText}. ${errorText}`);
       }
 
-      return await response.json();
+      const result = await response.json() as GraphQLResponse<T>;
+
+      // Log GraphQL errors even if HTTP status is 200
+      if (result.errors) {
+        console.error('GraphQL errors:', JSON.stringify(result.errors, null, 2));
+      }
+
+      return result;
     } catch (error) {
       console.error('GraphQL query error:', error);
       throw error;

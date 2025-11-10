@@ -21,6 +21,23 @@ export interface LMStudioModelsResponse {
   data: LMStudioModel[];
 }
 
+// LM Studio REST API types (includes token limits)
+export interface LMStudioRestModel {
+  id: string;
+  object: string;
+  type: string;
+  publisher?: string;
+  arch?: string;
+  compatibility_type?: string;
+  quantization?: string;
+  state?: string;
+  max_context_length: number;
+}
+
+export interface LMStudioRestModelsResponse {
+  data: LMStudioRestModel[];
+}
+
 export interface ChatMessage {
   role: 'system' | 'user' | 'assistant' | 'tool';
   content: string;
@@ -93,6 +110,7 @@ export interface ModelsResponse {
     id: string;
     name: string;
     available: boolean;
+    maxContextLength?: number; // Token limit / context window size
   }>;
 }
 
@@ -108,6 +126,8 @@ export interface QueryResponse {
   graphqlQuery: string;
   rawData?: any;
   timestamp: string;
+  iterations?: number;
+  evaluationScore?: number;
 }
 
 // Error types

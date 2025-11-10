@@ -38,6 +38,8 @@ query.post('/', async (c) => {
       explanation: result.explanation,
       graphqlQuery: result.query,
       timestamp: new Date().toISOString(),
+      iterations: result.iterations,
+      evaluationScore: result.evaluationScore,
     };
 
     // Include raw data if requested
