@@ -155,7 +155,7 @@ export class GraphQLClient {
 
   /**
    * Get the GraphQL schema (with caching)
-   * Tries introspection first, falls back to file
+   * Tries file first, falls back to introspection (for development)
    */
   async getSchema(forceRefresh: boolean = false): Promise<string> {
     const now = Date.now();
@@ -169,7 +169,18 @@ export class GraphQLClient {
       return this.schema;
     }
 
-    // Try introspection first
+    // Try file first (production-safe)
+    try {
+      const schemaPath = join(process.cwd(), 'schema.graphql');
+      this.schema = readFileSync(schemaPath, 'utf-8');
+      this.lastSchemaFetch = now;
+      console.log('Loaded schema from file');
+      return this.schema;
+    } catch (error) {
+      console.warn('Failed to load schema from file, trying introspection:', error);
+    }
+
+    // Fallback to introspection (development only)
     try {
       const introspectionResult = await this.query({
         query: INTROSPECTION_QUERY,
@@ -190,22 +201,13 @@ export class GraphQLClient {
         return this.schema;
       }
     } catch (error) {
-      console.warn('Introspection failed, trying file fallback:', error);
-    }
-
-    // Fallback to file
-    try {
-      const schemaPath = join(process.cwd(), 'schema.graphql');
-      this.schema = readFileSync(schemaPath, 'utf-8');
-      this.lastSchemaFetch = now;
-      console.log('Loaded schema from file');
-      return this.schema;
-    } catch (error) {
-      console.error('Failed to load schema from file:', error);
+      console.error('Introspection also failed:', error);
       throw new Error(
-        'Could not load GraphQL schema. Introspection failed and schema.graphql file not found.',
+        'Could not load GraphQL schema. File not found and introspection failed.',
       );
     }
+
+    throw new Error('Could not load GraphQL schema from any source.');
   }
 
   /**

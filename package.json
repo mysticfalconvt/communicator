@@ -8,7 +8,8 @@
   "scripts": {
     "dev": "bun run --watch src/index.ts",
     "start": "bun run src/index.ts",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "update-schema": "node scripts/fetch-schema.mjs"
   },
   "devDependencies": {
     "@types/bun": "latest"
