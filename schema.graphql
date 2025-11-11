@@ -1,9 +1,9 @@
-# GraphQL Schema
-# Fetched: 2025-11-11T01:07:09.418Z
+# GraphQL Schema (Query-only)
+# Fetched: 2025-11-11T11:08:29.302Z
+# Mutations and Create/Update inputs excluded
 
 schema {
   query: Query
-  mutation: Mutation
 }
 
 type Birthday {
@@ -252,146 +252,6 @@ type Message {
   sent: DateTime
   read: Boolean
   link: String
-}
-
-type Mutation {
-  createUser(data: UserCreateInput!): User
-  createUsers(data: [UserCreateInput!]!): [User]
-  updateUser(where: UserWhereUniqueInput!, data: UserUpdateInput!): User
-  updateUsers(data: [UserUpdateArgs!]!): [User]
-  deleteUser(where: UserWhereUniqueInput!): User
-  deleteUsers(where: [UserWhereUniqueInput!]!): [User]
-  createBirthday(data: BirthdayCreateInput!): Birthday
-  createBirthdays(data: [BirthdayCreateInput!]!): [Birthday]
-  updateBirthday(where: BirthdayWhereUniqueInput!, data: BirthdayUpdateInput!): Birthday
-  updateBirthdays(data: [BirthdayUpdateArgs!]!): [Birthday]
-  deleteBirthday(where: BirthdayWhereUniqueInput!): Birthday
-  deleteBirthdays(where: [BirthdayWhereUniqueInput!]!): [Birthday]
-  createBugReport(data: BugReportCreateInput!): BugReport
-  createBugReports(data: [BugReportCreateInput!]!): [BugReport]
-  updateBugReport(where: BugReportWhereUniqueInput!, data: BugReportUpdateInput!): BugReport
-  updateBugReports(data: [BugReportUpdateArgs!]!): [BugReport]
-  deleteBugReport(where: BugReportWhereUniqueInput!): BugReport
-  deleteBugReports(where: [BugReportWhereUniqueInput!]!): [BugReport]
-  createBullying(data: BullyingCreateInput!): Bullying
-  createBullyings(data: [BullyingCreateInput!]!): [Bullying]
-  updateBullying(where: BullyingWhereUniqueInput!, data: BullyingUpdateInput!): Bullying
-  updateBullyings(data: [BullyingUpdateArgs!]!): [Bullying]
-  deleteBullying(where: BullyingWhereUniqueInput!): Bullying
-  deleteBullyings(where: [BullyingWhereUniqueInput!]!): [Bullying]
-  createCallback(data: CallbackCreateInput!): Callback
-  createCallbacks(data: [CallbackCreateInput!]!): [Callback]
-  updateCallback(where: CallbackWhereUniqueInput!, data: CallbackUpdateInput!): Callback
-  updateCallbacks(data: [CallbackUpdateArgs!]!): [Callback]
-  deleteCallback(where: CallbackWhereUniqueInput!): Callback
-  deleteCallbacks(where: [CallbackWhereUniqueInput!]!): [Callback]
-  createCalendar(data: CalendarCreateInput!): Calendar
-  createCalendars(data: [CalendarCreateInput!]!): [Calendar]
-  updateCalendar(where: CalendarWhereUniqueInput!, data: CalendarUpdateInput!): Calendar
-  updateCalendars(data: [CalendarUpdateArgs!]!): [Calendar]
-  deleteCalendar(where: CalendarWhereUniqueInput!): Calendar
-  deleteCalendars(where: [CalendarWhereUniqueInput!]!): [Calendar]
-  createCellPhoneViolation(data: CellPhoneViolationCreateInput!): CellPhoneViolation
-  createCellPhoneViolations(data: [CellPhoneViolationCreateInput!]!): [CellPhoneViolation]
-  updateCellPhoneViolation(where: CellPhoneViolationWhereUniqueInput!, data: CellPhoneViolationUpdateInput!): CellPhoneViolation
-  updateCellPhoneViolations(data: [CellPhoneViolationUpdateArgs!]!): [CellPhoneViolation]
-  deleteCellPhoneViolation(where: CellPhoneViolationWhereUniqueInput!): CellPhoneViolation
-  deleteCellPhoneViolations(where: [CellPhoneViolationWhereUniqueInput!]!): [CellPhoneViolation]
-  createChromebookCheck(data: ChromebookCheckCreateInput!): ChromebookCheck
-  createChromebookChecks(data: [ChromebookCheckCreateInput!]!): [ChromebookCheck]
-  updateChromebookCheck(where: ChromebookCheckWhereUniqueInput!, data: ChromebookCheckUpdateInput!): ChromebookCheck
-  updateChromebookChecks(data: [ChromebookCheckUpdateArgs!]!): [ChromebookCheck]
-  deleteChromebookCheck(where: ChromebookCheckWhereUniqueInput!): ChromebookCheck
-  deleteChromebookChecks(where: [ChromebookCheckWhereUniqueInput!]!): [ChromebookCheck]
-  createChromebookAssignment(data: Empty): ChromebookAssignment
-  createChromebookAssignments(data: [Empty]!): [ChromebookAssignment]
-  updateChromebookAssignment(where: ChromebookAssignmentWhereUniqueInput!, data: Empty): ChromebookAssignment
-  updateChromebookAssignments(data: [ChromebookAssignmentUpdateArgs!]!): [ChromebookAssignment]
-  deleteChromebookAssignment(where: ChromebookAssignmentWhereUniqueInput!): ChromebookAssignment
-  deleteChromebookAssignments(where: [ChromebookAssignmentWhereUniqueInput!]!): [ChromebookAssignment]
-  createDiscipline(data: DisciplineCreateInput!): Discipline
-  createDisciplines(data: [DisciplineCreateInput!]!): [Discipline]
-  updateDiscipline(where: DisciplineWhereUniqueInput!, data: DisciplineUpdateInput!): Discipline
-  updateDisciplines(data: [DisciplineUpdateArgs!]!): [Discipline]
-  deleteDiscipline(where: DisciplineWhereUniqueInput!): Discipline
-  deleteDisciplines(where: [DisciplineWhereUniqueInput!]!): [Discipline]
-  createLink(data: LinkCreateInput!): Link
-  createLinks(data: [LinkCreateInput!]!): [Link]
-  updateLink(where: LinkWhereUniqueInput!, data: LinkUpdateInput!): Link
-  updateLinks(data: [LinkUpdateArgs!]!): [Link]
-  deleteLink(where: LinkWhereUniqueInput!): Link
-  deleteLinks(where: [LinkWhereUniqueInput!]!): [Link]
-  createMessage(data: MessageCreateInput!): Message
-  createMessages(data: [MessageCreateInput!]!): [Message]
-  updateMessage(where: MessageWhereUniqueInput!, data: MessageUpdateInput!): Message
-  updateMessages(data: [MessageUpdateArgs!]!): [Message]
-  deleteMessage(where: MessageWhereUniqueInput!): Message
-  deleteMessages(where: [MessageWhereUniqueInput!]!): [Message]
-  createPbisCard(data: PbisCardCreateInput!): PbisCard
-  createPbisCards(data: [PbisCardCreateInput!]!): [PbisCard]
-  updatePbisCard(where: PbisCardWhereUniqueInput!, data: PbisCardUpdateInput!): PbisCard
-  updatePbisCards(data: [PbisCardUpdateArgs!]!): [PbisCard]
-  deletePbisCard(where: PbisCardWhereUniqueInput!): PbisCard
-  deletePbisCards(where: [PbisCardWhereUniqueInput!]!): [PbisCard]
-  createPbisCollection(data: PbisCollectionCreateInput!): PbisCollection
-  createPbisCollections(data: [PbisCollectionCreateInput!]!): [PbisCollection]
-  updatePbisCollection(where: PbisCollectionWhereUniqueInput!, data: PbisCollectionUpdateInput!): PbisCollection
-  updatePbisCollections(data: [PbisCollectionUpdateArgs!]!): [PbisCollection]
-  deletePbisCollection(where: PbisCollectionWhereUniqueInput!): PbisCollection
-  deletePbisCollections(where: [PbisCollectionWhereUniqueInput!]!): [PbisCollection]
-  createPbisTeam(data: PbisTeamCreateInput!): PbisTeam
-  createPbisTeams(data: [PbisTeamCreateInput!]!): [PbisTeam]
-  updatePbisTeam(where: PbisTeamWhereUniqueInput!, data: PbisTeamUpdateInput!): PbisTeam
-  updatePbisTeams(data: [PbisTeamUpdateArgs!]!): [PbisTeam]
-  deletePbisTeam(where: PbisTeamWhereUniqueInput!): PbisTeam
-  deletePbisTeams(where: [PbisTeamWhereUniqueInput!]!): [PbisTeam]
-  createPbisCollectionDate(data: PbisCollectionDateCreateInput!): PbisCollectionDate
-  createPbisCollectionDates(data: [PbisCollectionDateCreateInput!]!): [PbisCollectionDate]
-  updatePbisCollectionDate(where: PbisCollectionDateWhereUniqueInput!, data: PbisCollectionDateUpdateInput!): PbisCollectionDate
-  updatePbisCollectionDates(data: [PbisCollectionDateUpdateArgs!]!): [PbisCollectionDate]
-  deletePbisCollectionDate(where: PbisCollectionDateWhereUniqueInput!): PbisCollectionDate
-  deletePbisCollectionDates(where: [PbisCollectionDateWhereUniqueInput!]!): [PbisCollectionDate]
-  createRandomDrawingWin(data: RandomDrawingWinCreateInput!): RandomDrawingWin
-  createRandomDrawingWins(data: [RandomDrawingWinCreateInput!]!): [RandomDrawingWin]
-  updateRandomDrawingWin(where: RandomDrawingWinWhereUniqueInput!, data: RandomDrawingWinUpdateInput!): RandomDrawingWin
-  updateRandomDrawingWins(data: [RandomDrawingWinUpdateArgs!]!): [RandomDrawingWin]
-  deleteRandomDrawingWin(where: RandomDrawingWinWhereUniqueInput!): RandomDrawingWin
-  deleteRandomDrawingWins(where: [RandomDrawingWinWhereUniqueInput!]!): [RandomDrawingWin]
-  createSortingHatQuestion(data: SortingHatQuestionCreateInput!): SortingHatQuestion
-  createSortingHatQuestions(data: [SortingHatQuestionCreateInput!]!): [SortingHatQuestion]
-  updateSortingHatQuestion(where: SortingHatQuestionWhereUniqueInput!, data: SortingHatQuestionUpdateInput!): SortingHatQuestion
-  updateSortingHatQuestions(data: [SortingHatQuestionUpdateArgs!]!): [SortingHatQuestion]
-  deleteSortingHatQuestion(where: SortingHatQuestionWhereUniqueInput!): SortingHatQuestion
-  deleteSortingHatQuestions(where: [SortingHatQuestionWhereUniqueInput!]!): [SortingHatQuestion]
-  createStudentFocus(data: StudentFocusCreateInput!): StudentFocus
-  createStudentFoci(data: [StudentFocusCreateInput!]!): [StudentFocus]
-  updateStudentFocus(where: StudentFocusWhereUniqueInput!, data: StudentFocusUpdateInput!): StudentFocus
-  updateStudentFoci(data: [StudentFocusUpdateArgs!]!): [StudentFocus]
-  deleteStudentFocus(where: StudentFocusWhereUniqueInput!): StudentFocus
-  deleteStudentFoci(where: [StudentFocusWhereUniqueInput!]!): [StudentFocus]
-  createTrimesterAward(data: TrimesterAwardCreateInput!): TrimesterAward
-  createTrimesterAwards(data: [TrimesterAwardCreateInput!]!): [TrimesterAward]
-  updateTrimesterAward(where: TrimesterAwardWhereUniqueInput!, data: TrimesterAwardUpdateInput!): TrimesterAward
-  updateTrimesterAwards(data: [TrimesterAwardUpdateArgs!]!): [TrimesterAward]
-  deleteTrimesterAward(where: TrimesterAwardWhereUniqueInput!): TrimesterAward
-  deleteTrimesterAwards(where: [TrimesterAwardWhereUniqueInput!]!): [TrimesterAward]
-  createVideo(data: VideoCreateInput!): Video
-  createVideos(data: [VideoCreateInput!]!): [Video]
-  updateVideo(where: VideoWhereUniqueInput!, data: VideoUpdateInput!): Video
-  updateVideos(data: [VideoUpdateArgs!]!): [Video]
-  deleteVideo(where: VideoWhereUniqueInput!): Video
-  deleteVideos(where: [VideoWhereUniqueInput!]!): [Video]
-  endSession: Boolean!
-  authenticateUserWithPassword(email: String!, password: String!): UserAuthenticationWithPasswordResult
-  createInitialUser(data: CreateInitialUserInput!): UserAuthenticationWithPasswordSuccess!
-  sendUserPasswordResetLink(email: String!): Boolean!
-  redeemUserPasswordResetToken(email: String!, token: String!, password: String!): RedeemUserPasswordResetTokenResult
-  sendUserMagicAuthLink(email: String!): Boolean!
-  redeemUserMagicAuthToken(email: String!, token: String!): RedeemUserMagicAuthTokenResult!
-  recalculateCallback(callbackId: ID!): Callback
-  sendEmail(emailData: JSON): Boolean
-  updateStudentSchedules(studentScheduleData: JSON): String
-  addStaff(staffData: JSON): String
 }
 
 type PasswordState {
@@ -744,44 +604,12 @@ type Video {
   link: String
 }
 
-input BirthdayCreateInput {
-  cakeType: String
-  date: DateTime
-  hasChosen: Boolean
-  hasDelivered: Boolean
-  student: UserRelateToOneForCreateInput
-}
-
 input BirthdayOrderByInput {
   id: OrderDirection
   cakeType: OrderDirection
   date: OrderDirection
   hasChosen: OrderDirection
   hasDelivered: OrderDirection
-}
-
-input BirthdayRelateToOneForCreateInput {
-  create: BirthdayCreateInput
-  connect: BirthdayWhereUniqueInput
-}
-
-input BirthdayRelateToOneForUpdateInput {
-  create: BirthdayCreateInput
-  connect: BirthdayWhereUniqueInput
-  disconnect: Boolean
-}
-
-input BirthdayUpdateArgs {
-  where: BirthdayWhereUniqueInput!
-  data: BirthdayUpdateInput!
-}
-
-input BirthdayUpdateInput {
-  cakeType: String
-  date: DateTime
-  hasChosen: Boolean
-  hasDelivered: Boolean
-  student: UserRelateToOneForUpdateInput
 }
 
 input BirthdayWhereInput {
@@ -806,33 +634,12 @@ input BooleanFilter {
   not: BooleanFilter
 }
 
-input BugReportCreateInput {
-  name: String
-  description: String
-  submittedBy: UserRelateToOneForCreateInput
-  date: DateTime
-  read: Boolean
-}
-
 input BugReportOrderByInput {
   id: OrderDirection
   name: OrderDirection
   description: OrderDirection
   date: OrderDirection
   read: OrderDirection
-}
-
-input BugReportUpdateArgs {
-  where: BugReportWhereUniqueInput!
-  data: BugReportUpdateInput!
-}
-
-input BugReportUpdateInput {
-  name: String
-  description: String
-  submittedBy: UserRelateToOneForUpdateInput
-  date: DateTime
-  read: Boolean
 }
 
 input BugReportWhereInput {
@@ -849,26 +656,6 @@ input BugReportWhereInput {
 
 input BugReportWhereUniqueInput {
   id: ID
-}
-
-input BullyingCreateInput {
-  studentOffender: UserRelateToOneForCreateInput
-  teacherAuthor: UserRelateToOneForCreateInput
-  dateReported: DateTime
-  dateOfEvent: DateTime
-  investigationDate: DateTime
-  studentReporter: String
-  employeeWitness: String
-  studentWitness: String
-  studentsInterviewed: String
-  initialActions: String
-  nextSteps: String
-  reporter: String
-  description: String
-  determination: String
-  determinationDate: DateTime
-  determinationExplanation: String
-  assignmentInvestigator: String
 }
 
 input BullyingOrderByInput {
@@ -888,31 +675,6 @@ input BullyingOrderByInput {
   determinationDate: OrderDirection
   determinationExplanation: OrderDirection
   assignmentInvestigator: OrderDirection
-}
-
-input BullyingUpdateArgs {
-  where: BullyingWhereUniqueInput!
-  data: BullyingUpdateInput!
-}
-
-input BullyingUpdateInput {
-  studentOffender: UserRelateToOneForUpdateInput
-  teacherAuthor: UserRelateToOneForUpdateInput
-  dateReported: DateTime
-  dateOfEvent: DateTime
-  investigationDate: DateTime
-  studentReporter: String
-  employeeWitness: String
-  studentWitness: String
-  studentsInterviewed: String
-  initialActions: String
-  nextSteps: String
-  reporter: String
-  description: String
-  determination: String
-  determinationDate: DateTime
-  determinationExplanation: String
-  assignmentInvestigator: String
 }
 
 input BullyingWhereInput {
@@ -943,17 +705,6 @@ input BullyingWhereUniqueInput {
   id: ID
 }
 
-input CalendarCreateInput {
-  name: String
-  description: String
-  status: String
-  date: DateTime
-  author: UserRelateToOneForCreateInput
-  dateCreated: DateTime
-  link: String
-  linkTitle: String
-}
-
 input CalendarOrderByInput {
   id: OrderDirection
   name: OrderDirection
@@ -963,22 +714,6 @@ input CalendarOrderByInput {
   dateCreated: OrderDirection
   link: OrderDirection
   linkTitle: OrderDirection
-}
-
-input CalendarUpdateArgs {
-  where: CalendarWhereUniqueInput!
-  data: CalendarUpdateInput!
-}
-
-input CalendarUpdateInput {
-  name: String
-  description: String
-  status: String
-  date: DateTime
-  author: UserRelateToOneForUpdateInput
-  dateCreated: DateTime
-  link: String
-  linkTitle: String
 }
 
 input CalendarWhereInput {
@@ -1000,21 +735,6 @@ input CalendarWhereUniqueInput {
   id: ID
 }
 
-input CallbackCreateInput {
-  title: String
-  description: String
-  student: UserRelateToOneForCreateInput
-  teacher: UserRelateToOneForCreateInput
-  dateAssigned: DateTime
-  dateCompleted: DateTime
-  link: String
-  messageFromTeacher: String
-  messageFromTeacherDate: String
-  messageFromStudent: String
-  messageFromStudentDate: String
-  daysLate: Int
-}
-
 input CallbackManyRelationFilter {
   every: CallbackWhereInput
   some: CallbackWhereInput
@@ -1033,38 +753,6 @@ input CallbackOrderByInput {
   messageFromStudent: OrderDirection
   messageFromStudentDate: OrderDirection
   daysLate: OrderDirection
-}
-
-input CallbackRelateToManyForCreateInput {
-  create: [CallbackCreateInput!]
-  connect: [CallbackWhereUniqueInput!]
-}
-
-input CallbackRelateToManyForUpdateInput {
-  disconnect: [CallbackWhereUniqueInput!]
-  set: [CallbackWhereUniqueInput!]
-  create: [CallbackCreateInput!]
-  connect: [CallbackWhereUniqueInput!]
-}
-
-input CallbackUpdateArgs {
-  where: CallbackWhereUniqueInput!
-  data: CallbackUpdateInput!
-}
-
-input CallbackUpdateInput {
-  title: String
-  description: String
-  student: UserRelateToOneForUpdateInput
-  teacher: UserRelateToOneForUpdateInput
-  dateAssigned: DateTime
-  dateCompleted: DateTime
-  link: String
-  messageFromTeacher: String
-  messageFromTeacherDate: String
-  messageFromStudent: String
-  messageFromStudentDate: String
-  daysLate: Int
 }
 
 input CallbackWhereInput {
@@ -1090,13 +778,6 @@ input CallbackWhereUniqueInput {
   id: ID
 }
 
-input CellPhoneViolationCreateInput {
-  description: String
-  student: UserRelateToOneForCreateInput
-  teacher: UserRelateToOneForCreateInput
-  dateGiven: DateTime
-}
-
 input CellPhoneViolationManyRelationFilter {
   every: CellPhoneViolationWhereInput
   some: CellPhoneViolationWhereInput
@@ -1107,30 +788,6 @@ input CellPhoneViolationOrderByInput {
   id: OrderDirection
   description: OrderDirection
   dateGiven: OrderDirection
-}
-
-input CellPhoneViolationRelateToManyForCreateInput {
-  create: [CellPhoneViolationCreateInput!]
-  connect: [CellPhoneViolationWhereUniqueInput!]
-}
-
-input CellPhoneViolationRelateToManyForUpdateInput {
-  disconnect: [CellPhoneViolationWhereUniqueInput!]
-  set: [CellPhoneViolationWhereUniqueInput!]
-  create: [CellPhoneViolationCreateInput!]
-  connect: [CellPhoneViolationWhereUniqueInput!]
-}
-
-input CellPhoneViolationUpdateArgs {
-  where: CellPhoneViolationWhereUniqueInput!
-  data: CellPhoneViolationUpdateInput!
-}
-
-input CellPhoneViolationUpdateInput {
-  description: String
-  student: UserRelateToOneForUpdateInput
-  teacher: UserRelateToOneForUpdateInput
-  dateGiven: DateTime
 }
 
 input CellPhoneViolationWhereInput {
@@ -1152,11 +809,6 @@ input ChromebookAssignmentOrderByInput {
   id: OrderDirection
 }
 
-input ChromebookAssignmentUpdateArgs {
-  where: ChromebookAssignmentWhereUniqueInput!
-  data: Empty
-}
-
 input ChromebookAssignmentWhereInput {
   AND: [ChromebookAssignmentWhereInput!]
   OR: [ChromebookAssignmentWhereInput!]
@@ -1166,12 +818,6 @@ input ChromebookAssignmentWhereInput {
 
 input ChromebookAssignmentWhereUniqueInput {
   id: ID
-}
-
-input ChromebookCheckCreateInput {
-  time: DateTime
-  student: UserRelateToOneForCreateInput
-  message: String
 }
 
 input ChromebookCheckManyRelationFilter {
@@ -1184,29 +830,6 @@ input ChromebookCheckOrderByInput {
   id: OrderDirection
   time: OrderDirection
   message: OrderDirection
-}
-
-input ChromebookCheckRelateToManyForCreateInput {
-  create: [ChromebookCheckCreateInput!]
-  connect: [ChromebookCheckWhereUniqueInput!]
-}
-
-input ChromebookCheckRelateToManyForUpdateInput {
-  disconnect: [ChromebookCheckWhereUniqueInput!]
-  set: [ChromebookCheckWhereUniqueInput!]
-  create: [ChromebookCheckCreateInput!]
-  connect: [ChromebookCheckWhereUniqueInput!]
-}
-
-input ChromebookCheckUpdateArgs {
-  where: ChromebookCheckWhereUniqueInput!
-  data: ChromebookCheckUpdateInput!
-}
-
-input ChromebookCheckUpdateInput {
-  time: DateTime
-  student: UserRelateToOneForUpdateInput
-  message: String
 }
 
 input ChromebookCheckWhereInput {
@@ -1251,42 +874,6 @@ input DateTimeNullableFilter {
   not: DateTimeNullableFilter
 }
 
-input DisciplineCreateInput {
-  teacherComments: String
-  adminComments: String
-  classType: String
-  location: String
-  timeOfDay: String
-  student: UserRelateToOneForCreateInput
-  teacher: UserRelateToOneForCreateInput
-  date: DateTime
-  addressed: DateTime
-  inappropriateLanguage: Boolean
-  physicalConduct: Boolean
-  nonCompliance: Boolean
-  disruption: Boolean
-  propertyMisuse: Boolean
-  otherConduct: Boolean
-  VerbalWarning: Boolean
-  buddyRoom: Boolean
-  conferenceWithStudent: Boolean
-  ParentContact: Boolean
-  PlanningRoomReferral: Boolean
-  FollowupPlan: Boolean
-  LossOfPrivilege: Boolean
-  DetentionWithTeacher: Boolean
-  IndividualizedInstruction: Boolean
-  GuidanceReferral: Boolean
-  ReferToAdministrator: Boolean
-  OtherAction: Boolean
-  none: Boolean
-  peers: Boolean
-  teacherInvolved: Boolean
-  substitute: Boolean
-  unknown: Boolean
-  othersInvolved: Boolean
-}
-
 input DisciplineManyRelationFilter {
   every: DisciplineWhereInput
   some: DisciplineWhereInput
@@ -1326,59 +913,6 @@ input DisciplineOrderByInput {
   substitute: OrderDirection
   unknown: OrderDirection
   othersInvolved: OrderDirection
-}
-
-input DisciplineRelateToManyForCreateInput {
-  create: [DisciplineCreateInput!]
-  connect: [DisciplineWhereUniqueInput!]
-}
-
-input DisciplineRelateToManyForUpdateInput {
-  disconnect: [DisciplineWhereUniqueInput!]
-  set: [DisciplineWhereUniqueInput!]
-  create: [DisciplineCreateInput!]
-  connect: [DisciplineWhereUniqueInput!]
-}
-
-input DisciplineUpdateArgs {
-  where: DisciplineWhereUniqueInput!
-  data: DisciplineUpdateInput!
-}
-
-input DisciplineUpdateInput {
-  teacherComments: String
-  adminComments: String
-  classType: String
-  location: String
-  timeOfDay: String
-  student: UserRelateToOneForUpdateInput
-  teacher: UserRelateToOneForUpdateInput
-  date: DateTime
-  addressed: DateTime
-  inappropriateLanguage: Boolean
-  physicalConduct: Boolean
-  nonCompliance: Boolean
-  disruption: Boolean
-  propertyMisuse: Boolean
-  otherConduct: Boolean
-  VerbalWarning: Boolean
-  buddyRoom: Boolean
-  conferenceWithStudent: Boolean
-  ParentContact: Boolean
-  PlanningRoomReferral: Boolean
-  FollowupPlan: Boolean
-  LossOfPrivilege: Boolean
-  DetentionWithTeacher: Boolean
-  IndividualizedInstruction: Boolean
-  GuidanceReferral: Boolean
-  ReferToAdministrator: Boolean
-  OtherAction: Boolean
-  none: Boolean
-  peers: Boolean
-  teacherInvolved: Boolean
-  substitute: Boolean
-  unknown: Boolean
-  othersInvolved: Boolean
 }
 
 input DisciplineWhereInput {
@@ -1447,20 +981,6 @@ input IntNullableFilter {
   not: IntNullableFilter
 }
 
-input LinkCreateInput {
-  name: String
-  description: String
-  forTeachers: Boolean
-  forStudents: Boolean
-  forParents: Boolean
-  onHomePage: Boolean
-  forPbis: Boolean
-  forEPortfolio: Boolean
-  modifiedBy: UserRelateToOneForCreateInput
-  modified: DateTime
-  link: String
-}
-
 input LinkOrderByInput {
   id: OrderDirection
   name: OrderDirection
@@ -1473,25 +993,6 @@ input LinkOrderByInput {
   forEPortfolio: OrderDirection
   modified: OrderDirection
   link: OrderDirection
-}
-
-input LinkUpdateArgs {
-  where: LinkWhereUniqueInput!
-  data: LinkUpdateInput!
-}
-
-input LinkUpdateInput {
-  name: String
-  description: String
-  forTeachers: Boolean
-  forStudents: Boolean
-  forParents: Boolean
-  onHomePage: Boolean
-  forPbis: Boolean
-  forEPortfolio: Boolean
-  modifiedBy: UserRelateToOneForUpdateInput
-  modified: DateTime
-  link: String
 }
 
 input LinkWhereInput {
@@ -1516,16 +1017,6 @@ input LinkWhereUniqueInput {
   id: ID
 }
 
-input MessageCreateInput {
-  subject: String
-  message: String
-  sender: UserRelateToOneForCreateInput
-  receiver: UserRelateToOneForCreateInput
-  sent: DateTime
-  read: Boolean
-  link: String
-}
-
 input MessageManyRelationFilter {
   every: MessageWhereInput
   some: MessageWhereInput
@@ -1539,33 +1030,6 @@ input MessageOrderByInput {
   sent: OrderDirection
   read: OrderDirection
   link: OrderDirection
-}
-
-input MessageRelateToManyForCreateInput {
-  create: [MessageCreateInput!]
-  connect: [MessageWhereUniqueInput!]
-}
-
-input MessageRelateToManyForUpdateInput {
-  disconnect: [MessageWhereUniqueInput!]
-  set: [MessageWhereUniqueInput!]
-  create: [MessageCreateInput!]
-  connect: [MessageWhereUniqueInput!]
-}
-
-input MessageUpdateArgs {
-  where: MessageWhereUniqueInput!
-  data: MessageUpdateInput!
-}
-
-input MessageUpdateInput {
-  subject: String
-  message: String
-  sender: UserRelateToOneForUpdateInput
-  receiver: UserRelateToOneForUpdateInput
-  sent: DateTime
-  read: Boolean
-  link: String
 }
 
 input MessageWhereInput {
@@ -1604,15 +1068,6 @@ input PasswordFilter {
   isSet: Boolean!
 }
 
-input PbisCardCreateInput {
-  category: String
-  cardMessage: String
-  student: UserRelateToOneForCreateInput
-  teacher: UserRelateToOneForCreateInput
-  dateGiven: DateTime
-  counted: Boolean
-}
-
 input PbisCardManyRelationFilter {
   every: PbisCardWhereInput
   some: PbisCardWhereInput
@@ -1625,32 +1080,6 @@ input PbisCardOrderByInput {
   cardMessage: OrderDirection
   dateGiven: OrderDirection
   counted: OrderDirection
-}
-
-input PbisCardRelateToManyForCreateInput {
-  create: [PbisCardCreateInput!]
-  connect: [PbisCardWhereUniqueInput!]
-}
-
-input PbisCardRelateToManyForUpdateInput {
-  disconnect: [PbisCardWhereUniqueInput!]
-  set: [PbisCardWhereUniqueInput!]
-  create: [PbisCardCreateInput!]
-  connect: [PbisCardWhereUniqueInput!]
-}
-
-input PbisCardUpdateArgs {
-  where: PbisCardWhereUniqueInput!
-  data: PbisCardUpdateInput!
-}
-
-input PbisCardUpdateInput {
-  category: String
-  cardMessage: String
-  student: UserRelateToOneForUpdateInput
-  teacher: UserRelateToOneForUpdateInput
-  dateGiven: DateTime
-  counted: Boolean
 }
 
 input PbisCardWhereInput {
@@ -1670,59 +1099,10 @@ input PbisCardWhereUniqueInput {
   id: ID
 }
 
-input PbisCollectionCreateInput {
-  name: String
-  collectionDate: DateTime
-  personalLevelWinners: String
-  randomDrawingWinners: String
-  taTeamsLevels: String
-  taTeamNewLevelWinners: String
-  currentPbisTeamGoal: String
-  collectedCards: String
-  dateModified: DateTime
-  lastModifiedBy: UserRelateToOneForCreateInput
-}
-
-input PbisCollectionDateCreateInput {
-  collectionDate: DateTime
-  randomDrawingWinners: RandomDrawingWinRelateToManyForCreateInput
-  personalLevelWinners: UserRelateToManyForCreateInput
-  taNewLevelWinners: UserRelateToManyForCreateInput
-  staffRandomWinners: UserRelateToManyForCreateInput
-  collectedCards: String
-  lastModifiedBy: UserRelateToOneForCreateInput
-}
-
 input PbisCollectionDateOrderByInput {
   id: OrderDirection
   collectionDate: OrderDirection
   collectedCards: OrderDirection
-}
-
-input PbisCollectionDateRelateToOneForCreateInput {
-  create: PbisCollectionDateCreateInput
-  connect: PbisCollectionDateWhereUniqueInput
-}
-
-input PbisCollectionDateRelateToOneForUpdateInput {
-  create: PbisCollectionDateCreateInput
-  connect: PbisCollectionDateWhereUniqueInput
-  disconnect: Boolean
-}
-
-input PbisCollectionDateUpdateArgs {
-  where: PbisCollectionDateWhereUniqueInput!
-  data: PbisCollectionDateUpdateInput!
-}
-
-input PbisCollectionDateUpdateInput {
-  collectionDate: DateTime
-  randomDrawingWinners: RandomDrawingWinRelateToManyForUpdateInput
-  personalLevelWinners: UserRelateToManyForUpdateInput
-  taNewLevelWinners: UserRelateToManyForUpdateInput
-  staffRandomWinners: UserRelateToManyForUpdateInput
-  collectedCards: String
-  lastModifiedBy: UserRelateToOneForUpdateInput
 }
 
 input PbisCollectionDateWhereInput {
@@ -1756,24 +1136,6 @@ input PbisCollectionOrderByInput {
   dateModified: OrderDirection
 }
 
-input PbisCollectionUpdateArgs {
-  where: PbisCollectionWhereUniqueInput!
-  data: PbisCollectionUpdateInput!
-}
-
-input PbisCollectionUpdateInput {
-  name: String
-  collectionDate: DateTime
-  personalLevelWinners: String
-  randomDrawingWinners: String
-  taTeamsLevels: String
-  taTeamNewLevelWinners: String
-  currentPbisTeamGoal: String
-  collectedCards: String
-  dateModified: DateTime
-  lastModifiedBy: UserRelateToOneForUpdateInput
-}
-
 input PbisCollectionWhereInput {
   AND: [PbisCollectionWhereInput!]
   OR: [PbisCollectionWhereInput!]
@@ -1795,18 +1157,6 @@ input PbisCollectionWhereUniqueInput {
   id: ID
 }
 
-input PbisTeamCreateInput {
-  teamName: String
-  taTeacher: UserRelateToManyForCreateInput
-  uncountedCards: Int
-  countedCards: Int
-  currentLevel: Int
-  numberOfStudents: Int
-  averageCardsPerStudent: Int
-  dateModified: DateTime
-  lastModifiedBy: UserRelateToOneForCreateInput
-}
-
 input PbisTeamOrderByInput {
   id: OrderDirection
   teamName: OrderDirection
@@ -1816,34 +1166,6 @@ input PbisTeamOrderByInput {
   numberOfStudents: OrderDirection
   averageCardsPerStudent: OrderDirection
   dateModified: OrderDirection
-}
-
-input PbisTeamRelateToOneForCreateInput {
-  create: PbisTeamCreateInput
-  connect: PbisTeamWhereUniqueInput
-}
-
-input PbisTeamRelateToOneForUpdateInput {
-  create: PbisTeamCreateInput
-  connect: PbisTeamWhereUniqueInput
-  disconnect: Boolean
-}
-
-input PbisTeamUpdateArgs {
-  where: PbisTeamWhereUniqueInput!
-  data: PbisTeamUpdateInput!
-}
-
-input PbisTeamUpdateInput {
-  teamName: String
-  taTeacher: UserRelateToManyForUpdateInput
-  uncountedCards: Int
-  countedCards: Int
-  currentLevel: Int
-  numberOfStudents: Int
-  averageCardsPerStudent: Int
-  dateModified: DateTime
-  lastModifiedBy: UserRelateToOneForUpdateInput
 }
 
 input PbisTeamWhereInput {
@@ -1866,12 +1188,6 @@ input PbisTeamWhereUniqueInput {
   id: ID
 }
 
-input RandomDrawingWinCreateInput {
-  student: UserRelateToOneForCreateInput
-  collectionDate: PbisCollectionDateRelateToOneForCreateInput
-  lastModifiedBy: UserRelateToOneForCreateInput
-}
-
 input RandomDrawingWinManyRelationFilter {
   every: RandomDrawingWinWhereInput
   some: RandomDrawingWinWhereInput
@@ -1880,29 +1196,6 @@ input RandomDrawingWinManyRelationFilter {
 
 input RandomDrawingWinOrderByInput {
   id: OrderDirection
-}
-
-input RandomDrawingWinRelateToManyForCreateInput {
-  create: [RandomDrawingWinCreateInput!]
-  connect: [RandomDrawingWinWhereUniqueInput!]
-}
-
-input RandomDrawingWinRelateToManyForUpdateInput {
-  disconnect: [RandomDrawingWinWhereUniqueInput!]
-  set: [RandomDrawingWinWhereUniqueInput!]
-  create: [RandomDrawingWinCreateInput!]
-  connect: [RandomDrawingWinWhereUniqueInput!]
-}
-
-input RandomDrawingWinUpdateArgs {
-  where: RandomDrawingWinWhereUniqueInput!
-  data: RandomDrawingWinUpdateInput!
-}
-
-input RandomDrawingWinUpdateInput {
-  student: UserRelateToOneForUpdateInput
-  collectionDate: PbisCollectionDateRelateToOneForUpdateInput
-  lastModifiedBy: UserRelateToOneForUpdateInput
 }
 
 input RandomDrawingWinWhereInput {
@@ -1919,15 +1212,6 @@ input RandomDrawingWinWhereUniqueInput {
   id: ID
 }
 
-input SortingHatQuestionCreateInput {
-  question: String
-  gryffindorChoice: String
-  hufflepuffChoice: String
-  ravenclawChoice: String
-  slytherinChoice: String
-  createdBy: UserRelateToOneForCreateInput
-}
-
 input SortingHatQuestionOrderByInput {
   id: OrderDirection
   question: OrderDirection
@@ -1935,20 +1219,6 @@ input SortingHatQuestionOrderByInput {
   hufflepuffChoice: OrderDirection
   ravenclawChoice: OrderDirection
   slytherinChoice: OrderDirection
-}
-
-input SortingHatQuestionUpdateArgs {
-  where: SortingHatQuestionWhereUniqueInput!
-  data: SortingHatQuestionUpdateInput!
-}
-
-input SortingHatQuestionUpdateInput {
-  question: String
-  gryffindorChoice: String
-  hufflepuffChoice: String
-  ravenclawChoice: String
-  slytherinChoice: String
-  createdBy: UserRelateToOneForUpdateInput
 }
 
 input SortingHatQuestionWhereInput {
@@ -1998,14 +1268,6 @@ input StringNullableFilter {
   not: StringNullableFilter
 }
 
-input StudentFocusCreateInput {
-  comments: String
-  category: String
-  student: UserRelateToOneForCreateInput
-  teacher: UserRelateToOneForCreateInput
-  dateCreated: DateTime
-}
-
 input StudentFocusManyRelationFilter {
   every: StudentFocusWhereInput
   some: StudentFocusWhereInput
@@ -2017,31 +1279,6 @@ input StudentFocusOrderByInput {
   comments: OrderDirection
   category: OrderDirection
   dateCreated: OrderDirection
-}
-
-input StudentFocusRelateToManyForCreateInput {
-  create: [StudentFocusCreateInput!]
-  connect: [StudentFocusWhereUniqueInput!]
-}
-
-input StudentFocusRelateToManyForUpdateInput {
-  disconnect: [StudentFocusWhereUniqueInput!]
-  set: [StudentFocusWhereUniqueInput!]
-  create: [StudentFocusCreateInput!]
-  connect: [StudentFocusWhereUniqueInput!]
-}
-
-input StudentFocusUpdateArgs {
-  where: StudentFocusWhereUniqueInput!
-  data: StudentFocusUpdateInput!
-}
-
-input StudentFocusUpdateInput {
-  comments: String
-  category: String
-  student: UserRelateToOneForUpdateInput
-  teacher: UserRelateToOneForUpdateInput
-  dateCreated: DateTime
 }
 
 input StudentFocusWhereInput {
@@ -2060,32 +1297,11 @@ input StudentFocusWhereUniqueInput {
   id: ID
 }
 
-input TrimesterAwardCreateInput {
-  howl: String
-  trimester: String
-  date: DateTime
-  student: UserRelateToOneForCreateInput
-  teacher: UserRelateToOneForCreateInput
-}
-
 input TrimesterAwardOrderByInput {
   id: OrderDirection
   howl: OrderDirection
   trimester: OrderDirection
   date: OrderDirection
-}
-
-input TrimesterAwardUpdateArgs {
-  where: TrimesterAwardWhereUniqueInput!
-  data: TrimesterAwardUpdateInput!
-}
-
-input TrimesterAwardUpdateInput {
-  howl: String
-  trimester: String
-  date: DateTime
-  student: UserRelateToOneForUpdateInput
-  teacher: UserRelateToOneForUpdateInput
 }
 
 input TrimesterAwardWhereInput {
@@ -2102,127 +1318,6 @@ input TrimesterAwardWhereInput {
 
 input TrimesterAwardWhereUniqueInput {
   id: ID
-}
-
-input UserCreateInput {
-  name: String
-  preferredName: String
-  email: String
-  password: String
-  taStudents: UserRelateToManyForCreateInput
-  taTeacher: UserRelateToOneForCreateInput
-  parent: UserRelateToManyForCreateInput
-  children: UserRelateToManyForCreateInput
-  canManageCalendar: Boolean
-  canSeeOtherUsers: Boolean
-  canManageUsers: Boolean
-  canManageRoles: Boolean
-  canManageLinks: Boolean
-  canManageDiscipline: Boolean
-  canSeeAllDiscipline: Boolean
-  canSeeAllTeacherEvents: Boolean
-  canSeeStudentEvents: Boolean
-  canSeeOwnCallback: Boolean
-  canSeeAllCallback: Boolean
-  hasTA: Boolean
-  hasClasses: Boolean
-  isStudent: Boolean
-  isParent: Boolean
-  isStaff: Boolean
-  isTeacher: Boolean
-  isGuidance: Boolean
-  isSuperAdmin: Boolean
-  canManagePbis: Boolean
-  canHaveSpecialGroups: Boolean
-  block1Teacher: UserRelateToOneForCreateInput
-  block1Students: UserRelateToManyForCreateInput
-  block2Teacher: UserRelateToOneForCreateInput
-  block2Students: UserRelateToManyForCreateInput
-  block3Teacher: UserRelateToOneForCreateInput
-  block3Students: UserRelateToManyForCreateInput
-  block4Teacher: UserRelateToOneForCreateInput
-  block4Students: UserRelateToManyForCreateInput
-  block5Teacher: UserRelateToOneForCreateInput
-  block5Students: UserRelateToManyForCreateInput
-  block6Teacher: UserRelateToOneForCreateInput
-  block6Students: UserRelateToManyForCreateInput
-  block7Teacher: UserRelateToOneForCreateInput
-  block7Students: UserRelateToManyForCreateInput
-  block8Teacher: UserRelateToOneForCreateInput
-  block8Students: UserRelateToManyForCreateInput
-  block9Teacher: UserRelateToOneForCreateInput
-  block9Students: UserRelateToManyForCreateInput
-  block10Teacher: UserRelateToOneForCreateInput
-  block10Students: UserRelateToManyForCreateInput
-  specialGroupStudents: UserRelateToManyForCreateInput
-  coTeachesWithTeacher: UserRelateToManyForCreateInput
-  taTeam: PbisTeamRelateToOneForCreateInput
-  studentFocusTeacher: StudentFocusRelateToManyForCreateInput
-  studentFocusStudent: StudentFocusRelateToManyForCreateInput
-  studentCellPhoneViolation: CellPhoneViolationRelateToManyForCreateInput
-  teacherCellPhoneViolation: CellPhoneViolationRelateToManyForCreateInput
-  teacherPbisCards: PbisCardRelateToManyForCreateInput
-  studentPbisCards: PbisCardRelateToManyForCreateInput
-  teacherDiscipline: DisciplineRelateToManyForCreateInput
-  studentDiscipline: DisciplineRelateToManyForCreateInput
-  callbackItems: CallbackRelateToManyForCreateInput
-  callbackAssigned: CallbackRelateToManyForCreateInput
-  messageSender: MessageRelateToManyForCreateInput
-  messageReceiver: MessageRelateToManyForCreateInput
-  currentTaWinner: UserRelateToOneForCreateInput
-  previousTaWinner: UserRelateToOneForCreateInput
-  studentIsCurrentWinner: UserRelateToOneForCreateInput
-  studentIsPreviousWinner: UserRelateToOneForCreateInput
-  randomDrawingWins: RandomDrawingWinRelateToManyForCreateInput
-  birthday: BirthdayRelateToOneForCreateInput
-  individualPbisLevel: Int
-  taTeamPbisLevel: Int
-  taTeamAveragePbisCardsPerStudent: Int
-  chromebookCheck: ChromebookCheckRelateToManyForCreateInput
-  callbackCount: Int
-  totalCallbackCount: Int
-  PbisCardCount: Int
-  YearPbisCount: Int
-  teacherSubject: String
-  taPbisCardCount: Int
-  averageTimeToCompleteCallback: Int
-  block1Assignment: String
-  block1ClassName: String
-  block1AssignmentLastUpdated: DateTime
-  block2Assignment: String
-  block2ClassName: String
-  block2AssignmentLastUpdated: DateTime
-  block3Assignment: String
-  block3ClassName: String
-  block3AssignmentLastUpdated: DateTime
-  block4Assignment: String
-  block4ClassName: String
-  block4AssignmentLastUpdated: DateTime
-  block5Assignment: String
-  block5ClassName: String
-  block5AssignmentLastUpdated: DateTime
-  block6Assignment: String
-  block6ClassName: String
-  block6AssignmentLastUpdated: DateTime
-  block7Assignment: String
-  block7ClassName: String
-  block7AssignmentLastUpdated: DateTime
-  block8Assignment: String
-  block8ClassName: String
-  block8AssignmentLastUpdated: DateTime
-  block9Assignment: String
-  block9ClassName: String
-  block9AssignmentLastUpdated: DateTime
-  block10Assignment: String
-  block10ClassName: String
-  block10AssignmentLastUpdated: DateTime
-  sortingHat: String
-  passwordResetToken: String
-  passwordResetIssuedAt: DateTime
-  passwordResetRedeemedAt: DateTime
-  magicAuthToken: String
-  magicAuthIssuedAt: DateTime
-  magicAuthRedeemedAt: DateTime
 }
 
 input UserManyRelationFilter {
@@ -2302,155 +1397,6 @@ input UserOrderByInput {
   passwordResetRedeemedAt: OrderDirection
   magicAuthIssuedAt: OrderDirection
   magicAuthRedeemedAt: OrderDirection
-}
-
-input UserRelateToManyForCreateInput {
-  create: [UserCreateInput!]
-  connect: [UserWhereUniqueInput!]
-}
-
-input UserRelateToManyForUpdateInput {
-  disconnect: [UserWhereUniqueInput!]
-  set: [UserWhereUniqueInput!]
-  create: [UserCreateInput!]
-  connect: [UserWhereUniqueInput!]
-}
-
-input UserRelateToOneForCreateInput {
-  create: UserCreateInput
-  connect: UserWhereUniqueInput
-}
-
-input UserRelateToOneForUpdateInput {
-  create: UserCreateInput
-  connect: UserWhereUniqueInput
-  disconnect: Boolean
-}
-
-input UserUpdateArgs {
-  where: UserWhereUniqueInput!
-  data: UserUpdateInput!
-}
-
-input UserUpdateInput {
-  name: String
-  preferredName: String
-  email: String
-  password: String
-  taStudents: UserRelateToManyForUpdateInput
-  taTeacher: UserRelateToOneForUpdateInput
-  parent: UserRelateToManyForUpdateInput
-  children: UserRelateToManyForUpdateInput
-  canManageCalendar: Boolean
-  canSeeOtherUsers: Boolean
-  canManageUsers: Boolean
-  canManageRoles: Boolean
-  canManageLinks: Boolean
-  canManageDiscipline: Boolean
-  canSeeAllDiscipline: Boolean
-  canSeeAllTeacherEvents: Boolean
-  canSeeStudentEvents: Boolean
-  canSeeOwnCallback: Boolean
-  canSeeAllCallback: Boolean
-  hasTA: Boolean
-  hasClasses: Boolean
-  isStudent: Boolean
-  isParent: Boolean
-  isStaff: Boolean
-  isTeacher: Boolean
-  isGuidance: Boolean
-  isSuperAdmin: Boolean
-  canManagePbis: Boolean
-  canHaveSpecialGroups: Boolean
-  block1Teacher: UserRelateToOneForUpdateInput
-  block1Students: UserRelateToManyForUpdateInput
-  block2Teacher: UserRelateToOneForUpdateInput
-  block2Students: UserRelateToManyForUpdateInput
-  block3Teacher: UserRelateToOneForUpdateInput
-  block3Students: UserRelateToManyForUpdateInput
-  block4Teacher: UserRelateToOneForUpdateInput
-  block4Students: UserRelateToManyForUpdateInput
-  block5Teacher: UserRelateToOneForUpdateInput
-  block5Students: UserRelateToManyForUpdateInput
-  block6Teacher: UserRelateToOneForUpdateInput
-  block6Students: UserRelateToManyForUpdateInput
-  block7Teacher: UserRelateToOneForUpdateInput
-  block7Students: UserRelateToManyForUpdateInput
-  block8Teacher: UserRelateToOneForUpdateInput
-  block8Students: UserRelateToManyForUpdateInput
-  block9Teacher: UserRelateToOneForUpdateInput
-  block9Students: UserRelateToManyForUpdateInput
-  block10Teacher: UserRelateToOneForUpdateInput
-  block10Students: UserRelateToManyForUpdateInput
-  specialGroupStudents: UserRelateToManyForUpdateInput
-  coTeachesWithTeacher: UserRelateToManyForUpdateInput
-  taTeam: PbisTeamRelateToOneForUpdateInput
-  studentFocusTeacher: StudentFocusRelateToManyForUpdateInput
-  studentFocusStudent: StudentFocusRelateToManyForUpdateInput
-  studentCellPhoneViolation: CellPhoneViolationRelateToManyForUpdateInput
-  teacherCellPhoneViolation: CellPhoneViolationRelateToManyForUpdateInput
-  teacherPbisCards: PbisCardRelateToManyForUpdateInput
-  studentPbisCards: PbisCardRelateToManyForUpdateInput
-  teacherDiscipline: DisciplineRelateToManyForUpdateInput
-  studentDiscipline: DisciplineRelateToManyForUpdateInput
-  callbackItems: CallbackRelateToManyForUpdateInput
-  callbackAssigned: CallbackRelateToManyForUpdateInput
-  messageSender: MessageRelateToManyForUpdateInput
-  messageReceiver: MessageRelateToManyForUpdateInput
-  currentTaWinner: UserRelateToOneForUpdateInput
-  previousTaWinner: UserRelateToOneForUpdateInput
-  studentIsCurrentWinner: UserRelateToOneForUpdateInput
-  studentIsPreviousWinner: UserRelateToOneForUpdateInput
-  randomDrawingWins: RandomDrawingWinRelateToManyForUpdateInput
-  birthday: BirthdayRelateToOneForUpdateInput
-  individualPbisLevel: Int
-  taTeamPbisLevel: Int
-  taTeamAveragePbisCardsPerStudent: Int
-  chromebookCheck: ChromebookCheckRelateToManyForUpdateInput
-  callbackCount: Int
-  totalCallbackCount: Int
-  PbisCardCount: Int
-  YearPbisCount: Int
-  teacherSubject: String
-  taPbisCardCount: Int
-  averageTimeToCompleteCallback: Int
-  block1Assignment: String
-  block1ClassName: String
-  block1AssignmentLastUpdated: DateTime
-  block2Assignment: String
-  block2ClassName: String
-  block2AssignmentLastUpdated: DateTime
-  block3Assignment: String
-  block3ClassName: String
-  block3AssignmentLastUpdated: DateTime
-  block4Assignment: String
-  block4ClassName: String
-  block4AssignmentLastUpdated: DateTime
-  block5Assignment: String
-  block5ClassName: String
-  block5AssignmentLastUpdated: DateTime
-  block6Assignment: String
-  block6ClassName: String
-  block6AssignmentLastUpdated: DateTime
-  block7Assignment: String
-  block7ClassName: String
-  block7AssignmentLastUpdated: DateTime
-  block8Assignment: String
-  block8ClassName: String
-  block8AssignmentLastUpdated: DateTime
-  block9Assignment: String
-  block9ClassName: String
-  block9AssignmentLastUpdated: DateTime
-  block10Assignment: String
-  block10ClassName: String
-  block10AssignmentLastUpdated: DateTime
-  sortingHat: String
-  passwordResetToken: String
-  passwordResetIssuedAt: DateTime
-  passwordResetRedeemedAt: DateTime
-  magicAuthToken: String
-  magicAuthIssuedAt: DateTime
-  magicAuthRedeemedAt: DateTime
 }
 
 input UserWhereInput {
@@ -2587,14 +1533,6 @@ input UserWhereUniqueInput {
   birthday: BirthdayWhereUniqueInput
 }
 
-input VideoCreateInput {
-  name: String
-  description: String
-  onHomePage: Boolean
-  type: String
-  link: String
-}
-
 input VideoOrderByInput {
   id: OrderDirection
   name: OrderDirection
@@ -2602,19 +1540,6 @@ input VideoOrderByInput {
   onHomePage: OrderDirection
   type: OrderDirection
   link: OrderDirection
-}
-
-input VideoUpdateArgs {
-  where: VideoWhereUniqueInput!
-  data: VideoUpdateInput!
-}
-
-input VideoUpdateInput {
-  name: String
-  description: String
-  onHomePage: Boolean
-  type: String
-  link: String
 }
 
 input VideoWhereInput {

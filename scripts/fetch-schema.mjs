@@ -115,27 +115,36 @@ function typeToString(type) {
 
 function formatSchemaFromIntrospection(introspectionData) {
   const schema = introspectionData.__schema;
-  let sdl = '# GraphQL Schema\n';
-  sdl += `# Fetched: ${new Date().toISOString()}\n\n`;
+  let sdl = '# GraphQL Schema (Query-only)\n';
+  sdl += `# Fetched: ${new Date().toISOString()}\n`;
+  sdl += '# Mutations and Create/Update inputs excluded\n\n';
 
-  // Add schema definition
-  if (schema.queryType || schema.mutationType || schema.subscriptionType) {
+  // Add schema definition (only query, skip mutations)
+  if (schema.queryType) {
     sdl += 'schema {\n';
-    if (schema.queryType) {
-      sdl += `  query: ${schema.queryType.name}\n`;
-    }
-    if (schema.mutationType) {
-      sdl += `  mutation: ${schema.mutationType.name}\n`;
-    }
-    if (schema.subscriptionType) {
-      sdl += `  subscription: ${schema.subscriptionType.name}\n`;
-    }
+    sdl += `  query: ${schema.queryType.name}\n`;
     sdl += '}\n\n';
   }
 
-  // Sort types by kind and name
+  // Helper function to check if an input type should be excluded
+  const shouldExcludeInput = (typeName) => {
+    return typeName.endsWith('CreateInput') ||
+           typeName.endsWith('UpdateInput') ||
+           typeName.endsWith('UpdateArgs') ||
+           typeName.includes('RelateToOneForCreate') ||
+           typeName.includes('RelateToOneForUpdate') ||
+           typeName.includes('RelateToManyForCreate') ||
+           typeName.includes('RelateToManyForUpdate');
+  };
+
+  // Sort types by kind and name, excluding Mutation type and create/update inputs
   const types = schema.types
-    .filter((type) => !type.name.startsWith('__'))
+    .filter((type) => {
+      if (type.name.startsWith('__')) return false;
+      if (type.name === 'Mutation') return false;
+      if (type.kind === 'INPUT_OBJECT' && shouldExcludeInput(type.name)) return false;
+      return true;
+    })
     .sort((a, b) => {
       if (a.kind !== b.kind) {
         const order = ['OBJECT', 'INPUT_OBJECT', 'ENUM', 'SCALAR', 'UNION', 'INTERFACE'];

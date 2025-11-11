@@ -30,7 +30,12 @@ query.post('/', async (c) => {
     }
 
     // Process the query
-    const result = await queryGenerator.processQuery(body.question, body.model);
+    const result = await queryGenerator.processQuery(
+      body.question,
+      body.model,
+      body.userId,
+      body.userName,
+    );
 
     // Build response
     const response: QueryResponse = {

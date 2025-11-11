@@ -118,6 +118,8 @@ export interface QueryRequest {
   question: string;
   model: string;
   includeRawData?: boolean;
+  userId?: string;
+  userName?: string;
 }
 
 export interface QueryResponse {

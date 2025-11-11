@@ -186,14 +186,16 @@ export class QueryGeneratorService {
 
   /**
    * Parse the schema to extract a type summary (just type names and descriptions)
+   * Excludes Mutation type since we only support queries
    */
   private getTypeSummary(schema: string): string {
     const lines = schema.split('\n');
     const summary: string[] = ['Available GraphQL Types:\n'];
 
     for (const line of lines) {
-      // Match type definitions
-      if (line.match(/^(type|input|enum|interface)\s+(\w+)/)) {
+      // Match type definitions, but exclude Mutation
+      const match = line.match(/^(type|input|enum|interface)\s+(\w+)/);
+      if (match && match[2] !== 'Mutation') {
         summary.push(line.trim());
       }
     }
@@ -203,18 +205,60 @@ export class QueryGeneratorService {
 
   /**
    * Extract specific types from the full schema
+   * Always includes Query type and excludes Mutation type
+   * Automatically includes related input types for filters/sorting
    */
   private extractTypes(schema: string, typeNames: string[]): string {
     const lines = schema.split('\n');
     const result: string[] = [];
     let inType = false;
 
+    // Ensure Query is always included
+    const typesToExtract = new Set(typeNames);
+    typesToExtract.add('Query');
+
+    // For each type, also include its related input types
+    const relatedInputs = new Set<string>();
+    for (const typeName of typeNames) {
+      // Add common input patterns for this type
+      relatedInputs.add(`${typeName}WhereInput`);
+      relatedInputs.add(`${typeName}OrderByInput`);
+      relatedInputs.add(`${typeName}WhereUniqueInput`);
+      relatedInputs.add(`${typeName}ManyRelationFilter`);
+    }
+
+    // Merge related inputs into types to extract
+    for (const inputType of relatedInputs) {
+      typesToExtract.add(inputType);
+    }
+
+    // Always include common filter/utility types
+    typesToExtract.add('OrderDirection');
+    typesToExtract.add('QueryMode');
+    typesToExtract.add('StringFilter');
+    typesToExtract.add('StringNullableFilter');
+    typesToExtract.add('IntNullableFilter');
+    typesToExtract.add('BooleanFilter');
+    typesToExtract.add('DateTimeFilter');
+    typesToExtract.add('DateTimeNullableFilter');
+    typesToExtract.add('IDFilter');
+    typesToExtract.add('NestedStringFilter');
+
     for (const line of lines) {
       // Check if we're starting a new type definition
-      const typeMatch = line.match(/^(type|input|enum|interface)\s+(\w+)/);
+      const typeMatch = line.match(
+        /^(type|input|enum|interface|scalar)\s+(\w+)/,
+      );
       if (typeMatch && typeMatch[2]) {
         const typeName = typeMatch[2];
-        if (typeNames.includes(typeName)) {
+
+        // Always exclude Mutation type
+        if (typeName === 'Mutation') {
+          inType = false;
+          continue;
+        }
+
+        if (typesToExtract.has(typeName)) {
           inType = true;
           result.push(line);
         } else {
@@ -300,6 +344,8 @@ Use the identify_schema_types tool to specify which types are needed.`;
   async generateQuery(
     question: string,
     model: string,
+    userId?: string,
+    userName?: string,
   ): Promise<{
     query: string;
     variables?: Record<string, any>;
@@ -316,7 +362,43 @@ Use the identify_schema_types tool to specify which types are needed.`;
     console.log('Relevant schema:\n', relevantSchema);
 
     // Step 3: Generate query with focused schema
+    const now = new Date();
+    const currentDate = now.toISOString().split('T')[0]; // YYYY-MM-DD
+    const currentDateTime = now.toISOString();
+
+    // Build user context section if provided
+    const userContextSection =
+      userId || userName
+        ? `
+CURRENT USER CONTEXT (Teacher-focused):
+${userId ? `- User ID: ${userId}` : ''}
+${userName ? `- User Name: ${userName}` : ''}
+- CRITICAL: The current user is a TEACHER unless specified otherwise
+- When the teacher asks about "me", "my", "I", etc., use this information to filter queries as a TEACHER
+
+Teacher Query Patterns (IMPORTANT):
+- "my students" or "students in my class" → Use block1Students, block2Students, etc. fields where the current user is the teacher
+- "my block 1 class" or "my period 1" → Use block1Students where current user is block1Teacher
+- "my callbacks" → Filter callbacks where teacher = current user (callbacks are late assignments assigned by teachers)
+- "callbacks I assigned" → Filter callbacks where teacher = current user
+- "PBIS cards I gave" → Filter pbisCards where teacher = current user
+- "my TA students" → Use taStudents where current user is taTeacher
+
+Example queries for teachers:
+- "Show my block 1 students" → query { user(where: { id: "${userId}" }) { block1Students { name } } }
+- "My callbacks" → query { callbacks(where: { teacher: { id: { equals: "${userId}" } } }) { student { name } title } }
+- "PBIS cards I gave" → query { pbisCards(where: { teacher: { id: { equals: "${userId}" } } }) { student { name } category } }
+`
+        : '';
+
     const systemPrompt = `You are a GraphQL query generator for a KeystoneJS GraphQL API. Given a user's natural language question and a GraphQL schema, your job is to generate a valid GraphQL query that will fetch the data needed to answer the question.
+
+CURRENT DATE/TIME:
+- Today's Date: ${currentDate}
+- Current DateTime: ${currentDateTime}
+- Use this information to calculate date ranges for queries like "last week", "this month", "yesterday", etc.
+- For date comparisons, use ISO 8601 format (YYYY-MM-DDTHH:MM:SS.sssZ)
+${userContextSection}
 
 Important guidelines:
 1. Generate syntactically correct GraphQL queries
@@ -348,20 +430,40 @@ Domain-Specific Rules (CRITICAL):
 - When asking about TEACHERS or STAFF: ALWAYS filter by { isStaff: { equals: true } }
 - When asking about STUDENTS: ALWAYS filter by { isStudent: { equals: true } }
 - CRITICAL: If the question asks about a student (e.g., "what teachers does [name] have"), you MUST combine name filter with isStudent filter: { isStudent: { equals: true }, name: { contains: "name", mode: insensitive } }
-- "Callbacks" refers to LATE WORK - use the callback/callbacks table or callbackCount field
-- For PBIS CARDS: use pbisCards or pbisCardCount fields (NOT taPbisCards unless specifically asked for TA PBIS cards)
-- Late work = callbacks (same thing)
-- questions like what teachers does John Smith have mean checking for the teacher in each individual block (block1Teacher, block2Teacher, etc.)
-- questions like what students does Mr Smith have mean checking for students in each block
-- The name field for users includes the first and last name so if you are looking for John then you need to use { name: { contains: "John", mode: insensitive } }
+
+Callback Assignment Terminology (CRITICAL):
+- "Callbacks" are LATE ASSIGNMENTS or MISSING WORK assigned by teachers to students
+- Terms that mean callbacks: "late work", "late assignments", "callback assignments", "missing work", "callbacks"
+- Callbacks have a teacher (who assigned it) and student (who needs to complete it)
+
+Callback Query Rules for Teachers:
+- When a TEACHER asks "my callbacks" or "callbacks I assigned", query callbacks table with teacher filter
+- CORRECT: query { callbacks(where: { teacher: { id: { equals: "..." } } }) { id title student { name } dateAssigned } }
+- callbackCount on User is for STUDENTS (callbacks assigned TO them), not teachers
+- For counting teacher's callbacks: query callbacks table with teacher filter and count results
+
+PBIS Card Rules:
+- CRITICAL: PbisCardCount on User type is for STUDENTS (cards RECEIVED), NOT teachers (cards GIVEN)
+- When a TEACHER asks "how many PBIS cards have I given", query pbisCards table with teacher filter
+- WRONG for teacher: query { user(where: { id: "..." }) { PbisCardCount } } ← This is STUDENT cards received
+- CORRECT for teacher: query { pbisCards(where: { teacher: { id: { equals: "..." } } }) { id student { name } category dateGiven } }
+- To count: use the pbisCards query and count the results, OR add a count aggregation
+- CRITICAL CASING: PbisCardCount (uppercase 'P') NOT pbisCardCount (lowercase 'p')
+- For TA PBIS cards only: use taPbisCardCount (lowercase 't')
+
+Name and Display Rules:
+- The name field for users includes BOTH first and last name (e.g., "John Smith")
+- For searches: use { name: { contains: "John", mode: insensitive } } to find partial matches
 - ALWAYS use mode: insensitive for all name searches to handle case variations
+- For teacher/student relationships: questions like "what teachers does John Smith have" mean checking block1Teacher, block2Teacher, etc.
+- For class rosters: questions like "what students does Mr Smith have" mean checking block1Students, block2Students, etc.
 
 Example correct queries:
 query { users(where: { isStaff: { equals: true } }, orderBy: [{ name: asc }], take: 10) { id name callbackCount } }
-query { users(where: { isStudent: { equals: true } }, orderBy: [{ pbisCardCount: desc }]) { id name pbisCardCount } }
+query { users(where: { isStudent: { equals: true } }, orderBy: [{ PbisCardCount: desc }]) { id name PbisCardCount } }
 query { users(where: { isStudent: { equals: true }, name: { contains: "Korbin", mode: insensitive } }, take: 1) { id name block1Teacher { id name } block2Teacher { id name } } }
-query { callbacks(where: { student: { name: { contains: "John", mode: insensitive } } }) { id student { name } dueDate } }
-query { taTeam(where: { students: { some: { name: { contains: "Smith", mode: insensitive } } } }) { id name students { name } } }
+query { callbacks(where: { student: { name: { contains: "John", mode: insensitive } } }) { id student { name } title } }
+query { pbisCards(where: { teacher: { id: { equals: "123" } } }) { id student { name } category dateGiven } }
 
 GraphQL Schema:
 ${relevantSchema}`;
@@ -465,7 +567,7 @@ Use the generate_graphql_query tool to provide your answer.`;
       `Results size: ${originalSize} chars -> ${truncatedSize} chars (truncated: ${wasTruncated}, already: ${alreadyTruncated})`,
     );
 
-    const systemPrompt = `You are a helpful assistant that explains data to users. Given a user's question, the GraphQL query that was executed, and the results, provide a clear, concise, natural language explanation of the answer.
+    const systemPrompt = `You are a helpful assistant that explains data to teachers. Given a user's question, the GraphQL query that was executed, and the results, provide a clear, concise, natural language explanation of the answer.
 
 Guidelines:
 1. Directly answer the user's question
@@ -476,9 +578,18 @@ Guidelines:
 6. IMPORTANT: Do NOT include or mention any IDs (user IDs, record IDs, etc.) in your response - users don't need to see internal identifiers
 7. IMPORTANT: Do NOT include email addresses in your response unless the user specifically asked for emails
 8. CRITICAL: Format your response using Markdown - use headers (##, ###), lists (-, *), **bold**, and proper formatting for readability
+
+Name Display Rules:
+9. When displaying names, use FIRST NAME ONLY for brevity and friendliness (e.g., "John" not "John Smith")
+10. Extract the first name from the full name field (names are stored as "FirstName LastName")
+
+Terminology Rules:
+11. Use "callback assignment" or "late assignment" instead of just "callback" when explaining to make it clear
+12. Example: "John has 3 callback assignments" or "Sarah has 2 late assignments" (NOT "John has 3 callbacks")
+13. PBIS cards can be referred to as "PBIS cards" or "positive behavior cards"
 ${
   wasTruncated
-    ? '9. Note that the results shown are truncated/summarized due to size'
+    ? '14. Note that the results shown are truncated/summarized due to size'
     : ''
 }`;
 
@@ -652,6 +763,8 @@ ${
   async processQuery(
     question: string,
     model: string,
+    userId?: string,
+    userName?: string,
   ): Promise<{
     query: string;
     variables?: Record<string, any>;
@@ -690,6 +803,8 @@ ${
       const { query, variables, reasoning } = await this.generateQuery(
         currentQuestion,
         model,
+        userId,
+        userName,
       );
       allQueries.push(query);
       console.log('Generated query:', query);
