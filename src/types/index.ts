@@ -101,6 +101,10 @@ export interface GraphQLResponse<T = any> {
     message: string;
     locations?: Array<{ line: number; column: number }>;
     path?: string[];
+    extensions?: {
+      code?: string;
+      [key: string]: any;
+    };
   }>;
 }
 

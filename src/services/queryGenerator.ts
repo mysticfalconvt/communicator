@@ -408,6 +408,10 @@ Important guidelines:
 5. Keep queries efficient - don't over-fetch data
 6. CRITICAL: You must ONLY generate queries (query { ... }), NEVER mutations or subscriptions
 7. If the user asks to create, update, or delete data, you must refuse and explain that only read operations are allowed
+8. CRITICAL - Field Aliases: If you need to query the same field multiple times with different arguments, you MUST use aliases
+   Example - WRONG: query { users(where: {...}) { id } users(where: {...}) { id } }
+   Example - CORRECT: query { students: users(where: {...}) { id } staff: users(where: {...}) { id } }
+   Always use descriptive aliases when querying the same field multiple times
 
 KeystoneJS Filter Syntax (IMPORTANT):
 - For boolean fields, use: { fieldName: { equals: true } } NOT { fieldName: true }
@@ -464,6 +468,7 @@ query { users(where: { isStudent: { equals: true } }, orderBy: [{ PbisCardCount:
 query { users(where: { isStudent: { equals: true }, name: { contains: "Korbin", mode: insensitive } }, take: 1) { id name block1Teacher { id name } block2Teacher { id name } } }
 query { callbacks(where: { student: { name: { contains: "John", mode: insensitive } } }) { id student { name } title } }
 query { pbisCards(where: { teacher: { id: { equals: "123" } } }) { id student { name } category dateGiven } }
+query { students: users(where: { isStudent: { equals: true } }) { id name } staff: users(where: { isStaff: { equals: true } }) { id name } }
 
 GraphQL Schema:
 ${relevantSchema}`;
@@ -813,6 +818,26 @@ ${
       const result = await graphql.query({ query, variables });
       console.log('Result:', result);
       if (result.errors) {
+        // Check if it's a validation error that we might be able to fix
+        const validationError = result.errors.find(
+          (e) =>
+            e.extensions?.code === 'GRAPHQL_VALIDATION_FAILED' ||
+            e.message.includes('conflict') ||
+            e.message.includes('differing arguments'),
+        );
+
+        // If it's a validation error and we have iterations left, retry with error context
+        if (validationError && iteration < this.MAX_ITERATIONS) {
+          console.log(
+            `⚠️ GraphQL validation error detected, retrying with error context...`,
+          );
+          console.log('Error:', validationError.message);
+          // Update the question to include the error context
+          currentQuestion = `${currentQuestion}\n\nIMPORTANT: The previous query failed with this error: "${validationError.message}". Please fix the query to resolve this issue. If you need to query the same field multiple times with different arguments, use aliases (e.g., "students: users(...)" and "staff: users(...)").`;
+          continue; // Retry with updated question
+        }
+
+        // Otherwise, throw the error
         throw new Error(
           `GraphQL query failed: ${result.errors
             .map((e) => e.message)
