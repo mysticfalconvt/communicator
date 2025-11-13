@@ -429,11 +429,25 @@ KeystoneJS Filter Syntax (IMPORTANT):
   Example: { teacher: { name: { equals: "Smith", mode: insensitive } } } // for single relationships
   NEVER: { students: { name: { contains: "John" } } } // WRONG - missing "some"
 
+CRITICAL - User Query Types (MUST UNDERSTAND):
+- user (singular) uses UserWhereUniqueInput - ONLY accepts unique fields like { id: "..." }
+  WRONG: user(where: { name: "John", isTeacher: true }) ← name and isTeacher are NOT unique fields
+  CORRECT: user(where: { id: "123" }) ← only use for unique lookups by ID
+- users (plural) uses UserWhereInput - accepts filtering fields like name, isStaff, isStudent, etc.
+  CORRECT: users(where: { name: { contains: "John", mode: insensitive }, isStaff: { equals: true } })
+- When filtering by name, isStaff, isStudent, or any non-unique field, ALWAYS use users (plural), NEVER user (singular)
+- There is NO "isTeacher" field - use "isStaff" instead (teachers are staff members)
+  WRONG: users(where: { isTeacher: { equals: true } })
+  CORRECT: users(where: { isStaff: { equals: true } })
+
 Domain-Specific Rules (CRITICAL):
 - ALL users (teachers, staff, students) are in the same "users" table
-- When asking about TEACHERS or STAFF: ALWAYS filter by { isStaff: { equals: true } }
-- When asking about STUDENTS: ALWAYS filter by { isStudent: { equals: true } }
-- CRITICAL: If the question asks about a student (e.g., "what teachers does [name] have"), you MUST combine name filter with isStudent filter: { isStudent: { equals: true }, name: { contains: "name", mode: insensitive } }
+- When asking about TEACHERS or STAFF: ALWAYS filter by { isStaff: { equals: true } } using users (plural)
+- When asking about STUDENTS: ALWAYS filter by { isStudent: { equals: true } } using users (plural)
+- CRITICAL: There is NO "isTeacher" field - teachers are staff, so use isStaff: { equals: true }
+- CRITICAL: If the question asks about a student (e.g., "what teachers does [name] have"), you MUST:
+  1. Use users (plural) not user (singular) when filtering by name
+  2. Combine name filter with isStudent filter: { isStudent: { equals: true }, name: { contains: "name", mode: insensitive } }
 
 Callback Assignment Terminology (CRITICAL):
 - "Callbacks" are LATE ASSIGNMENTS or MISSING WORK assigned by teachers to students
@@ -469,6 +483,8 @@ query { users(where: { isStudent: { equals: true }, name: { contains: "Korbin", 
 query { callbacks(where: { student: { name: { contains: "John", mode: insensitive } } }) { id student { name } title } }
 query { pbisCards(where: { teacher: { id: { equals: "123" } } }) { id student { name } category dateGiven } }
 query { students: users(where: { isStudent: { equals: true } }) { id name } staff: users(where: { isStaff: { equals: true } }) { id name } }
+query { user(where: { id: "123" }) { id name } }
+query { users(where: { name: { contains: "Smith", mode: insensitive }, isStaff: { equals: true } }) { id name } }
 
 GraphQL Schema:
 ${relevantSchema}`;
@@ -823,7 +839,9 @@ ${
           (e) =>
             e.extensions?.code === 'GRAPHQL_VALIDATION_FAILED' ||
             e.message.includes('conflict') ||
-            e.message.includes('differing arguments'),
+            e.message.includes('differing arguments') ||
+            e.message.includes('is not defined by type') ||
+            e.message.includes('UserWhereUniqueInput'),
         );
 
         // If it's a validation error and we have iterations left, retry with error context
@@ -832,8 +850,24 @@ ${
             `⚠️ GraphQL validation error detected, retrying with error context...`,
           );
           console.log('Error:', validationError.message);
+
+          // Build specific error guidance based on error type
+          let errorGuidance = '';
+          if (validationError.message.includes('UserWhereUniqueInput')) {
+            errorGuidance = `CRITICAL ERROR: You used user (singular) with fields that don't exist in UserWhereUniqueInput. UserWhereUniqueInput ONLY accepts unique fields like { id: "..." }. When filtering by name, isStaff, isStudent, or any non-unique field, you MUST use users (plural) instead. Also, there is NO "isTeacher" field - use "isStaff" instead.`;
+          } else if (
+            validationError.message.includes('conflict') ||
+            validationError.message.includes('differing arguments')
+          ) {
+            errorGuidance = `If you need to query the same field multiple times with different arguments, use aliases (e.g., "students: users(...)" and "staff: users(...)").`;
+          } else if (
+            validationError.message.includes('is not defined by type')
+          ) {
+            errorGuidance = `The field you used doesn't exist in that input type. Check the schema and use the correct field name and input type. Remember: user (singular) only accepts unique fields like id, while users (plural) accepts filtering fields.`;
+          }
+
           // Update the question to include the error context
-          currentQuestion = `${currentQuestion}\n\nIMPORTANT: The previous query failed with this error: "${validationError.message}". Please fix the query to resolve this issue. If you need to query the same field multiple times with different arguments, use aliases (e.g., "students: users(...)" and "staff: users(...)").`;
+          currentQuestion = `${currentQuestion}\n\nIMPORTANT: The previous query failed with this error: "${validationError.message}". ${errorGuidance} Please fix the query to resolve this issue.`;
           continue; // Retry with updated question
         }
 
