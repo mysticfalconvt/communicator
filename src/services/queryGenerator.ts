@@ -96,8 +96,8 @@ export class QueryGeneratorService {
   // Token/character limits for context management
   private readonly MAX_RESULT_CHARS = 4000; // ~1000 tokens - more conservative
   private readonly MAX_TOKENS = 2000; // Max tokens for LLM responses
-  private readonly MAX_ITERATIONS = 3; // Max follow-up queries
-  private readonly MIN_SCORE_THRESHOLD = 7; // Minimum score to consider complete
+  private readonly MAX_ITERATIONS = 4; // Max follow-up queries
+  private readonly MIN_SCORE_THRESHOLD = 6; // Minimum score to consider complete
 
   /**
    * Truncate large JSON results to fit within token limits
@@ -409,9 +409,12 @@ Important guidelines:
 6. CRITICAL: You must ONLY generate queries (query { ... }), NEVER mutations or subscriptions
 7. If the user asks to create, update, or delete data, you must refuse and explain that only read operations are allowed
 8. CRITICAL - Field Aliases: If you need to query the same field multiple times with different arguments, you MUST use aliases
+   This applies to ALL fields: users, teachers, students, callbacks, pbisCards, etc.
    Example - WRONG: query { users(where: {...}) { id } users(where: {...}) { id } }
+   Example - WRONG: query { teachers(where: {...}) { id } teachers(where: {...}) { id } }
    Example - CORRECT: query { students: users(where: {...}) { id } staff: users(where: {...}) { id } }
-   Always use descriptive aliases when querying the same field multiple times
+   Example - CORRECT: query { mathTeachers: teachers(where: {...}) { id } scienceTeachers: teachers(where: {...}) { id } }
+   ALWAYS use descriptive aliases when querying the same field multiple times - this is REQUIRED by GraphQL
 
 KeystoneJS Filter Syntax (IMPORTANT):
 - For boolean fields, use: { fieldName: { equals: true } } NOT { fieldName: true }
@@ -859,7 +862,10 @@ ${
             validationError.message.includes('conflict') ||
             validationError.message.includes('differing arguments')
           ) {
-            errorGuidance = `If you need to query the same field multiple times with different arguments, use aliases (e.g., "students: users(...)" and "staff: users(...)").`;
+            // Extract the field name from the error message
+            const fieldMatch = validationError.message.match(/Fields "(\w+)"/);
+            const fieldName = fieldMatch ? fieldMatch[1] : 'the same field';
+            errorGuidance = `CRITICAL: You queried "${fieldName}" multiple times with different arguments. GraphQL requires aliases when querying the same field multiple times. Use descriptive aliases like "first: ${fieldName}(...)" and "second: ${fieldName}(...)" or more descriptive names based on the filter (e.g., "students: users(...)" and "staff: users(...)").`;
           } else if (
             validationError.message.includes('is not defined by type')
           ) {
